@@ -138,13 +138,11 @@ app_license = "agpl-3.0"
 # ---------------
 # Hook on document methods and events
 
-# doc_events = {
-# 	"*": {
-# 		"on_update": "method",
-# 		"on_cancel": "method",
-# 		"on_trash": "method"
-# 	}
-# }
+doc_events = {
+	"User": {
+		"on_update": "temp_password.security.force_password_reset.on_user_update",
+	},
+}
 
 # Scheduled Tasks
 # ---------------
@@ -183,9 +181,9 @@ app_license = "agpl-3.0"
 # Overriding Methods
 # ------------------------------
 #
-# override_whitelisted_methods = {
-# 	"frappe.desk.doctype.event.event.get_events": "temp_password.event.get_events"
-# }
+override_whitelisted_methods = {
+	"frappe.core.doctype.user.user.update_password": "temp_password.security.force_password_reset.update_password"
+}
 #
 # each overriding function accepts a `data` argument;
 # generated from the base implementation of the doctype dashboard,
@@ -205,7 +203,7 @@ app_license = "agpl-3.0"
 
 # Request Events
 # ----------------
-# before_request = ["temp_password.utils.before_request"]
+before_request = ["temp_password.security.force_password_reset.before_request"]
 # after_request = ["temp_password.utils.after_request"]
 
 # Job Events
@@ -255,4 +253,3 @@ app_license = "agpl-3.0"
 # ------------
 # List of apps whose translatable strings should be excluded from this app's translations.
 # ignore_translatable_strings_from = []
-
